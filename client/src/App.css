@@ -1,0 +1,453 @@
+/* =========================
+   MAIN APP LAYOUT
+========================= */
+
+.app-container {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  min-height: 100vh;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at top left, #1e3a8a 0%, transparent 35%),
+    radial-gradient(circle at bottom right, #312e81 0%, transparent 35%),
+    #020617;
+
+  color: white;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(20px);
+
+  height: 100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.sidebar-header {
+  padding: 28px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-title {
+  font-size: 34px;
+  font-weight: 800;
+
+  letter-spacing: -1px;
+
+  margin-bottom: 10px;
+
+  background: linear-gradient(
+    to right,
+    #ffffff,
+    #93c5fd
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar-subtitle {
+  color: #94a3b8;
+
+  line-height: 1.6;
+
+  font-size: 15px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+  padding: 30px;
+
+  overflow-y: auto;
+
+  height: 100vh;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 28px;
+
+  padding: 30px;
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 10px 50px rgba(0, 0, 0, 0.35);
+
+  margin-bottom: 30px;
+}
+
+/* =========================
+   CHAT WINDOW
+========================= */
+
+.chat-window {
+  flex: 1;
+
+  overflow-y: auto;
+
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+/* =========================
+   MESSAGE BUBBLE
+========================= */
+
+.message {
+  max-width: 85%;
+
+  padding: 16px 18px;
+
+  border-radius: 20px;
+
+  line-height: 1.6;
+
+  font-size: 15px;
+
+  animation: fadeIn 0.25s ease;
+
+  word-break: break-word;
+}
+
+.message.user {
+  align-self: flex-end;
+
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #3b82f6
+  );
+
+  color: white;
+
+  border-bottom-right-radius: 6px;
+}
+
+.message.assistant {
+  align-self: flex-start;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  color: white;
+
+  border-bottom-left-radius: 6px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =========================
+   CHAT INPUT
+========================= */
+
+.chat-input-wrapper {
+  padding: 20px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.chat-input-container {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+.chat-input {
+  flex: 1;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  color: white;
+
+  padding: 16px 18px;
+
+  border-radius: 18px;
+
+  font-size: 15px;
+
+  outline: none;
+
+  transition: 0.3s ease;
+}
+
+.chat-input:focus {
+  border-color: #3b82f6;
+
+  box-shadow:
+    0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.chat-input::placeholder {
+  color: #94a3b8;
+}
+
+.send-button {
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #3b82f6
+  );
+
+  color: white;
+
+  padding: 15px 22px;
+
+  border-radius: 16px;
+
+  font-weight: 600;
+
+  min-width: 100px;
+
+  border: none;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.send-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 30px rgba(37, 99, 235, 0.35);
+}
+
+.send-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================
+   SECTION TITLES
+========================= */
+
+.section-title {
+  font-size: 28px;
+
+  font-weight: 700;
+
+  margin-bottom: 24px;
+
+  color: white;
+}
+
+/* =========================
+   JSON VIEWER
+========================= */
+
+.json-container {
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.json-viewer {
+  background: #020617;
+
+  color: #38bdf8;
+
+  padding: 24px;
+
+  max-height: 700px;
+
+  overflow: auto;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+/* =========================
+   WIREFRAME
+========================= */
+
+/* =========================
+   WIREFRAME ELEMENTS
+========================= */
+
+
+/* RECTANGLE */
+
+.node-rectangle {
+  background: rgba(253, 224, 71, 0.18);
+
+  border: 2px solid rgba(251, 191, 36, 0.4);
+
+  border-radius: 18px;
+}
+
+/* TEXT */
+
+.node-text {
+  background: transparent;
+
+  border: none;
+
+  padding: 4px;
+
+  text-align: center;
+
+  color: #111827;
+
+  font-weight: 700;
+
+  line-height: 1.4;
+}
+
+/* IMAGE */
+
+.node-image {
+  background: rgba(96, 165, 250, 0.18);
+
+  border: 2px solid rgba(96, 165, 250, 0.35);
+
+  border-radius: 20px;
+
+  color: #1e3a8a;
+
+  font-weight: 600;
+}
+
+/* ELLIPSE */
+
+.node-ellipse {
+  background: rgba(248, 113, 113, 0.18);
+
+  border: 2px solid rgba(248, 113, 113, 0.35);
+
+  border-radius: 999px;
+
+  color: #7f1d1d;
+
+  font-weight: 700;
+}
+
+/* =========================
+   LABELS
+========================= */
+
+.node-label {
+  padding: 6px 10px;
+
+  text-align: center;
+
+  font-size: 13px;
+
+  word-break: break-word;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    height: auto;
+  }
+
+  .main-content {
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar-title {
+    font-size: 28px;
+  }
+
+  .glass-card {
+    padding: 20px;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .chat-input-container {
+    flex-direction: column;
+  }
+
+  .send-button {
+    width: 100%;
+  }
+
+  .wireframe-board {
+    min-height: 900px;
+  }
+}
+
